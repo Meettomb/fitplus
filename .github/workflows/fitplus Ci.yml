@@ -7,23 +7,23 @@ on:
     branches: [main]
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+	build:
+    	runs-on: ubuntu-latest
 
-	steps: 
+  	steps: 
 		- name: Check out Code
-		uses: actions/checkout@v4
+			uses: actions/checkout@v4
 
 
 		- name: List all Files
-		run: la -la
+			run: ls -la
 
 
 		- name: Check Requiede Files
-		run: |
-			test -f README.md || {echo "README.md is messing", exit 1;}
-			test -f plans.html || {echo "plans.html is messing", exit 1;}
+			run: |
+				test -f README.md || { echo "README.md is messing", exit 1; }
+				test -f plans.html || { echo "plans.html is messing", exit 1; }
 
 
 		- name: Build Output
-		run echo: "All test are passed" 
+			run: echo "All test are passed" 
