@@ -1,29 +1,27 @@
-name: fitplus Ci
+name: fitplus CI
 
 on: 
   push:
-    branches: [main]
+    branches: [ main ]
+
   pull_request:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
-	build:
-    	runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-  	steps: 
-		- name: Check out Code
-			uses: actions/checkout@v4
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
+      - name: List all Files
+        run: ls -la
 
-		- name: List all Files
-			run: ls -la
+      - name: Reuired files
+        run: |
+          test -f README.md { echo "README.md not founde", exit 1; }
+          test -f plans.html { echo "plans.html not founde", exit 1; }
 
-
-		- name: Check Requiede Files
-			run: |
-				test -f README.md || { echo "README.md is messing", exit 1; }
-				test -f plans.html || { echo "plans.html is messing", exit 1; }
-
-
-		- name: Build Output
-			run: echo "All test are passed" 
+      - name: Build message
+        run: echo "Build pass"
